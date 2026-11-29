@@ -1,0 +1,299 @@
+{% extends "base.html" %}
+
+{% block title %}Predict - Diabetes Prediction System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-10">
+
+    <!-- Page Header -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+      <div>
+        <h1 class="h2 fw-bold text-dark mb-1">
+          <i class="bi bi-activity text-primary me-2"></i> Clinical Prediction Form
+        </h1>
+        <p class="text-muted mb-0">
+          Enter verified patient measurements to obtain an educational ML likelihood prediction.
+        </p>
+      </div>
+
+      <!-- Quick Viva Demo Samples -->
+      <div class="mt-3 mt-md-0 d-flex gap-2">
+        <button type="button" id="btn-sample-low" class="btn btn-outline-success btn-sm">
+          <i class="bi bi-person-check me-1"></i> Load Low-Risk Sample
+        </button>
+        <button type="button" id="btn-sample-high" class="btn btn-outline-danger btn-sm">
+          <i class="bi bi-person-exclamation me-1"></i> Load High-Risk Sample
+        </button>
+      </div>
+    </div>
+
+    <!-- Educational Warning -->
+    <div class="alert alert-info d-flex align-items-center py-2 px-3 mb-4" role="alert">
+      <i class="bi bi-info-circle-fill fs-5 me-2 text-info"></i>
+      <small>
+        <strong>Note for Users:</strong> Values should come from reliable clinical laboratory records.
+        Do not enter <code>0</code> for physiological measurements (Glucose, BP, Insulin, BMI, Skinfold) simply because they are unknown.
+      </small>
+    </div>
+
+    {% if not model_available %}
+      <div class="alert alert-danger" role="alert">
+        <h5 class="alert-heading"><i class="bi bi-exclamation-octagon-fill me-2"></i> Model Pipeline Not Available</h5>
+        <p>The machine learning model pipeline has not been trained or saved yet.</p>
+        <hr>
+        <p class="mb-0">Please run the following command in your project terminal: <code>python -m src.train_model</code></p>
+      </div>
+    {% endif %}
+
+    <!-- Prediction Card Form -->
+    <div class="card p-4 shadow-sm">
+      <form id="prediction-form" action="{{ url_for('predict') }}" method="POST" novalidate>
+        
+        <div class="row g-4">
+          <!-- 1. Pregnancies -->
+          <div class="col-md-6">
+            <label for="Pregnancies" class="form-label d-flex justify-content-between">
+              <span>Pregnancies <span class="text-danger">*</span></span>
+              <span class="text-muted small">Range: 0 - 25</span>
+            </label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person-hearts"></i></span>
+              <input
+                type="number"
+                class="form-control {% if errors.get('Pregnancies') %}is-invalid{% endif %}"
+                id="Pregnancies"
+                name="Pregnancies"
+                value="{{ form_data.get('Pregnancies', '') }}"
+                min="0"
+                max="25"
+                step="1"
+                required
+                placeholder="e.g. 2"
+              >
+              {% if errors.get('Pregnancies') %}
+                <div class="invalid-feedback">{{ errors.get('Pregnancies') }}</div>
+              {% endif %}
+            </div>
+            <div class="form-text">Number of times pregnant (0 for never pregnant or non-applicable).</div>
+          </div>
+
+          <!-- 2. Glucose -->
+          <div class="col-md-6">
+            <label for="Glucose" class="form-label d-flex justify-content-between">
+              <span>Plasma Glucose <span class="text-danger">*</span></span>
+              <span class="text-muted small">Range: 40 - 300 mg/dL</span>
+            </label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-droplet-half text-danger"></i></span>
+              <input
+                type="number"
+                class="form-control {% if errors.get('Glucose') %}is-invalid{% endif %}"
+                id="Glucose"
+                name="Glucose"
+                value="{{ form_data.get('Glucose', '') }}"
+                min="40"
+                max="300"
+                step="0.1"
+                required
+                placeholder="e.g. 120"
+              >
+              <span class="input-group-text text-muted">mg/dL</span>
+              {% if errors.get('Glucose') %}
+                <div class="invalid-feedback">{{ errors.get('Glucose') }}</div>
+              {% endif %}
+            </div>
+            <div class="form-text">2-hour oral glucose tolerance test reading. Zero is medically implausible.</div>
+          </div>
+
+          <!-- 3. Blood Pressure -->
+          <div class="col-md-6">
+            <label for="BloodPressure" class="form-label d-flex justify-content-between">
+              <span>Diastolic Blood Pressure <span class="text-danger">*</span></span>
+              <span class="text-muted small">Range: 30 - 200 mm Hg</span>
+            </label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-speedometer2 text-primary"></i></span>
+              <input
+                type="number"
+                class="form-control {% if errors.get('BloodPressure') %}is-invalid{% endif %}"
+                id="BloodPressure"
+                name="BloodPressure"
+                value="{{ form_data.get('BloodPressure', '') }}"
+                min="30"
+                max="200"
+                step="0.1"
+                required
+                placeholder="e.g. 70"
+              >
+              <span class="input-group-text text-muted">mm Hg</span>
+              {% if errors.get('BloodPressure') %}
+                <div class="invalid-feedback">{{ errors.get('BloodPressure') }}</div>
+              {% endif %}
+            </div>
+            <div class="form-text">Diastolic arterial pressure at rest.</div>
+          </div>
+
+          <!-- 4. Skin Thickness -->
+          <div class="col-md-6">
+            <label for="SkinThickness" class="form-label d-flex justify-content-between">
+              <span>Triceps Skinfold Thickness <span class="text-danger">*</span></span>
+              <span class="text-muted small">Range: 5 - 100 mm</span>
+            </label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-rulers"></i></span>
+              <input
+                type="number"
+                class="form-control {% if errors.get('SkinThickness') %}is-invalid{% endif %}"
+                id="SkinThickness"
+                name="SkinThickness"
+                value="{{ form_data.get('SkinThickness', '') }}"
+                min="5"
+                max="100"
+                step="0.1"
+                required
+                placeholder="e.g. 23"
+              >
+              <span class="input-group-text text-muted">mm</span>
+              {% if errors.get('SkinThickness') %}
+                <div class="invalid-feedback">{{ errors.get('SkinThickness') }}</div>
+              {% endif %}
+            </div>
+            <div class="form-text">Triceps skinfold measurement estimating body fat composition.</div>
+          </div>
+
+          <!-- 5. Insulin -->
+          <div class="col-md-6">
+            <label for="Insulin" class="form-label d-flex justify-content-between">
+              <span>2-Hour Serum Insulin <span class="text-danger">*</span></span>
+              <span class="text-muted small">Range: 10 - 900 μU/mL</span>
+            </label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-capsule text-warning"></i></span>
+              <input
+                type="number"
+                class="form-control {% if errors.get('Insulin') %}is-invalid{% endif %}"
+                id="Insulin"
+                name="Insulin"
+                value="{{ form_data.get('Insulin', '') }}"
+                min="10"
+                max="900"
+                step="0.1"
+                required
+                placeholder="e.g. 85"
+              >
+              <span class="input-group-text text-muted">μU/mL</span>
+              {% if errors.get('Insulin') %}
+                <div class="invalid-feedback">{{ errors.get('Insulin') }}</div>
+              {% endif %}
+            </div>
+            <div class="form-text">Serum insulin level measured 2 hours post glucose load.</div>
+          </div>
+
+          <!-- 6. BMI -->
+          <div class="col-md-6">
+            <label for="BMI" class="form-label d-flex justify-content-between">
+              <span>Body Mass Index (BMI) <span class="text-danger">*</span></span>
+              <span class="text-muted small">Range: 10.0 - 75.0</span>
+            </label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person-standing text-success"></i></span>
+              <input
+                type="number"
+                class="form-control {% if errors.get('BMI') %}is-invalid{% endif %}"
+                id="BMI"
+                name="BMI"
+                value="{{ form_data.get('BMI', '') }}"
+                min="10"
+                max="75"
+                step="0.1"
+                required
+                placeholder="e.g. 25.4"
+              >
+              <span class="input-group-text text-muted">kg/m²</span>
+              {% if errors.get('BMI') %}
+                <div class="invalid-feedback">{{ errors.get('BMI') }}</div>
+              {% endif %}
+            </div>
+            <div class="form-text">Weight in kilograms divided by the square of height in meters.</div>
+          </div>
+
+          <!-- 7. Diabetes Pedigree Function -->
+          <div class="col-md-6">
+            <label for="DiabetesPedigreeFunction" class="form-label d-flex justify-content-between">
+              <span>Diabetes Pedigree Function <span class="text-danger">*</span></span>
+              <span class="text-muted small">Range: 0.05 - 3.00</span>
+            </label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-diagram-2"></i></span>
+              <input
+                type="number"
+                class="form-control {% if errors.get('DiabetesPedigreeFunction') %}is-invalid{% endif %}"
+                id="DiabetesPedigreeFunction"
+                name="DiabetesPedigreeFunction"
+                value="{{ form_data.get('DiabetesPedigreeFunction', '') }}"
+                min="0.05"
+                max="3.0"
+                step="0.001"
+                required
+                placeholder="e.g. 0.35"
+              >
+              {% if errors.get('DiabetesPedigreeFunction') %}
+                <div class="invalid-feedback">{{ errors.get('DiabetesPedigreeFunction') }}</div>
+              {% endif %}
+            </div>
+            <div class="form-text">Genetic scoring function synthesizing diabetes family history.</div>
+          </div>
+
+          <!-- 8. Age -->
+          <div class="col-md-6">
+            <label for="Age" class="form-label d-flex justify-content-between">
+              <span>Patient Age <span class="text-danger">*</span></span>
+              <span class="text-muted small">Range: 10 - 125 years</span>
+            </label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-calendar3"></i></span>
+              <input
+                type="number"
+                class="form-control {% if errors.get('Age') %}is-invalid{% endif %}"
+                id="Age"
+                name="Age"
+                value="{{ form_data.get('Age', '') }}"
+                min="10"
+                max="125"
+                step="1"
+                required
+                placeholder="e.g. 33"
+              >
+              <span class="input-group-text text-muted">years</span>
+              {% if errors.get('Age') %}
+                <div class="invalid-feedback">{{ errors.get('Age') }}</div>
+              {% endif %}
+            </div>
+            <div class="form-text">Patient age in full calendar years.</div>
+          </div>
+        </div>
+
+        <!-- Form Actions -->
+        <hr class="my-4">
+        <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center">
+          <button type="button" id="btn-reset" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Fields
+          </button>
+
+          <button
+            type="submit"
+            id="btn-predict"
+            class="btn btn-primary px-4 py-2"
+            {% if not model_available %}disabled{% endif %}
+          >
+            <span id="predict-spinner" class="spinner-border spinner-border-sm me-2 d-none" role="status" aria-hidden="true"></span>
+            <span id="predict-text"><i class="bi bi-lightning-charge-fill me-1"></i> Generate Prediction</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

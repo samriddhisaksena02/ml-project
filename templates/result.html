@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Result - Diabetes Prediction System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-9">
+
+    <!-- Outcome Result Card -->
+    <div class="card p-4 p-md-5 mb-4 shadow-sm {% if prediction == 1 %}result-card-high{% else %}result-card-low{% endif %}">
+      <div class="text-center mb-4">
+        <span class="badge {% if prediction == 1 %}bg-danger{% else %}bg-success{% endif %} fs-6 px-3 py-2 rounded-pill mb-3">
+          {% if prediction == 1 %}
+            <i class="bi bi-exclamation-triangle-fill me-1"></i> Class 1: Higher Likelihood
+          {% else %}
+            <i class="bi bi-check-circle-fill me-1"></i> Class 0: Lower Likelihood
+          {% endif %}
+        </span>
+        <h1 class="h2 fw-bold text-dark">{{ result_label }}</h1>
+        <p class="text-secondary lead mx-auto" style="max-width: 650px;">
+          {% if prediction == 1 %}
+            The model determined that the entered physiological measurements (notably elevated glucose, BMI, and age)
+            align with clinical patterns typically associated with increased diabetes likelihood in the training dataset.
+          {% else %}
+            The model determined that the entered physiological measurements fall within regions associated with
+            lower diabetes likelihood in the training dataset.
+          {% endif %}
+        </p>
+      </div>
+
+      <!-- Probability and Pipeline Details -->
+      {% if prob_positive is not none %}
+        <div class="row g-3 justify-content-center mb-4">
+          <div class="col-sm-5">
+            <div class="metric-box">
+              <div class="metric-value {% if prediction == 1 %}text-danger{% else %}text-success{% endif %}">
+                {{ prob_positive }}%
+              </div>
+              <div class="metric-label">Model Positive Likelihood</div>
+              <small class="text-muted d-block mt-1">Estimated P(Outcome = 1)</small>
+            </div>
+          </div>
+          <div class="col-sm-5">
+            <div class="metric-box">
+              <div class="metric-value text-secondary">
+                {{ prob_negative }}%
+              </div>
+              <div class="metric-label">Model Negative Likelihood</div>
+              <small class="text-muted d-block mt-1">Estimated P(Outcome = 0)</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-3 bg-light rounded text-center small text-muted mb-4 border">
+          <i class="bi bi-info-circle me-1 text-primary"></i>
+          <strong>Probability Interpretation Note:</strong>
+          This percentage reflects the algorithmic sigmoid output of the logistic classification boundary.
+          It is an academic statistical estimate derived from historical Pima Indian cohort data,
+          not a calibrated clinical risk score.
+        </div>
+      {% endif %}
+
+      <!-- Input Measurements Echo Summary -->
+      <h5 class="fw-bold text-dark border-bottom pb-2 mb-3">
+        <i class="bi bi-clipboard2-pulse me-2 text-primary"></i> Submitted Patient Measurements
+      </h5>
+      <div class="row g-2 mb-4">
+        {% for feature, value in input_values.items() %}
+          <div class="col-6 col-md-3">
+            <div class="p-2 border rounded bg-white small">
+              <span class="text-muted d-block">{{ ranges[feature].label }}:</span>
+              <strong class="text-dark">{{ value }}</strong>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- Model Metadata -->
+      <div class="border-top pt-3 text-muted small d-flex flex-wrap justify-content-between align-items-center">
+        <span><strong>Model Used:</strong> {{ model_name }}</span>
+        <span><strong>Threshold:</strong> 0.50 (Stratified Balanced Weighting)</span>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="d-flex flex-wrap gap-3 justify-content-center mt-4">
+        <a href="{{ url_for('predict') }}" class="btn btn-primary px-4">
+          <i class="bi bi-arrow-repeat me-1"></i> Make Another Prediction
+        </a>
+        <a href="{{ url_for('performance') }}" class="btn btn-outline-secondary px-4">
+          <i class="bi bi-bar-chart-line me-1"></i> View Model Performance
+        </a>
+      </div>
+    </div>
+
+    <!-- Mandatory Educational Disclaimer -->
+    <div class="disclaimer-banner">
+      <div class="d-flex align-items-center">
+        <i class="bi bi-shield-shaded text-warning fs-3 me-3"></i>
+        <div>
+          <h6 class="fw-bold mb-1">Official Academic Notice</h6>
+          <p class="mb-0">
+            This tool is an educational machine learning project and is not a medical diagnostic device.
+            Predictions may be incorrect. Consult a qualified healthcare professional for medical assessment.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

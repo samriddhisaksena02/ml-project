@@ -1,0 +1,23 @@
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Trained Models and Data (as per instructions: dataset and large artifacts handled cleanly)
+# Keep data folder structure but ignore large or sensitive data files if modified
+# models/*.joblib
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Output cache / logs
+*.log

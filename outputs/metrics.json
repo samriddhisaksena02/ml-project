@@ -1,0 +1,226 @@
+{
+    "dataset_summary": {
+        "total_samples": 768,
+        "features_count": 8,
+        "train_samples": 614,
+        "test_samples": 154,
+        "negative_count": 500,
+        "positive_count": 268
+    },
+    "selected_model": "Logistic Regression",
+    "selection_rationale": "Selected based on clinical screening priorities: high Recall (Sensitivity) to minimize False Negatives, combined with a strong ROC-AUC of > 0.81 and high clinical interpretability of standardized coefficients.",
+    "primary_metrics": {
+        "model_name": "Logistic Regression",
+        "train_accuracy": 0.759,
+        "test_accuracy": 0.7338,
+        "precision": 0.6032,
+        "recall": 0.7037,
+        "f1_score": 0.6496,
+        "roc_auc": 0.8126,
+        "confusion_matrix": {
+            "tn": 75,
+            "fp": 25,
+            "fn": 16,
+            "tp": 38,
+            "matrix": [
+                [
+                    75,
+                    25
+                ],
+                [
+                    16,
+                    38
+                ]
+            ]
+        },
+        "overfitting_gap": 0.0252,
+        "classification_report": {
+            "Non-Diabetic (0)": {
+                "precision": 0.8241758241758241,
+                "recall": 0.75,
+                "f1-score": 0.7853403141361257,
+                "support": 100.0
+            },
+            "Diabetic (1)": {
+                "precision": 0.6031746031746031,
+                "recall": 0.7037037037037037,
+                "f1-score": 0.6495726495726496,
+                "support": 54.0
+            },
+            "accuracy": 0.7337662337662337,
+            "macro avg": {
+                "precision": 0.7136752136752136,
+                "recall": 0.7268518518518519,
+                "f1-score": 0.7174564818543876,
+                "support": 154.0
+            },
+            "weighted avg": {
+                "precision": 0.7466818895390324,
+                "recall": 0.7337662337662337,
+                "f1-score": 0.737733470717764,
+                "support": 154.0
+            }
+        }
+    },
+    "all_models_metrics": {
+        "Logistic Regression": {
+            "model_name": "Logistic Regression",
+            "train_accuracy": 0.759,
+            "test_accuracy": 0.7338,
+            "precision": 0.6032,
+            "recall": 0.7037,
+            "f1_score": 0.6496,
+            "roc_auc": 0.8126,
+            "confusion_matrix": {
+                "tn": 75,
+                "fp": 25,
+                "fn": 16,
+                "tp": 38,
+                "matrix": [
+                    [
+                        75,
+                        25
+                    ],
+                    [
+                        16,
+                        38
+                    ]
+                ]
+            },
+            "overfitting_gap": 0.0252,
+            "classification_report": {
+                "Non-Diabetic (0)": {
+                    "precision": 0.8241758241758241,
+                    "recall": 0.75,
+                    "f1-score": 0.7853403141361257,
+                    "support": 100.0
+                },
+                "Diabetic (1)": {
+                    "precision": 0.6031746031746031,
+                    "recall": 0.7037037037037037,
+                    "f1-score": 0.6495726495726496,
+                    "support": 54.0
+                },
+                "accuracy": 0.7337662337662337,
+                "macro avg": {
+                    "precision": 0.7136752136752136,
+                    "recall": 0.7268518518518519,
+                    "f1-score": 0.7174564818543876,
+                    "support": 154.0
+                },
+                "weighted avg": {
+                    "precision": 0.7466818895390324,
+                    "recall": 0.7337662337662337,
+                    "f1-score": 0.737733470717764,
+                    "support": 154.0
+                }
+            }
+        },
+        "Decision Tree": {
+            "model_name": "Decision Tree",
+            "train_accuracy": 0.8013,
+            "test_accuracy": 0.7727,
+            "precision": 0.6508,
+            "recall": 0.7593,
+            "f1_score": 0.7009,
+            "roc_auc": 0.7992,
+            "confusion_matrix": {
+                "tn": 78,
+                "fp": 22,
+                "fn": 13,
+                "tp": 41,
+                "matrix": [
+                    [
+                        78,
+                        22
+                    ],
+                    [
+                        13,
+                        41
+                    ]
+                ]
+            },
+            "overfitting_gap": 0.0286,
+            "classification_report": {
+                "Non-Diabetic (0)": {
+                    "precision": 0.8571428571428571,
+                    "recall": 0.78,
+                    "f1-score": 0.8167539267015707,
+                    "support": 100.0
+                },
+                "Diabetic (1)": {
+                    "precision": 0.6507936507936508,
+                    "recall": 0.7592592592592593,
+                    "f1-score": 0.7008547008547008,
+                    "support": 54.0
+                },
+                "accuracy": 0.7727272727272727,
+                "macro avg": {
+                    "precision": 0.753968253968254,
+                    "recall": 0.7696296296296297,
+                    "f1-score": 0.7588043137781357,
+                    "support": 154.0
+                },
+                "weighted avg": {
+                    "precision": 0.7847866419294991,
+                    "recall": 0.7727272727272727,
+                    "f1-score": 0.7761139384176032,
+                    "support": 154.0
+                }
+            }
+        },
+        "Random Forest": {
+            "model_name": "Random Forest",
+            "train_accuracy": 0.855,
+            "test_accuracy": 0.7403,
+            "precision": 0.6667,
+            "recall": 0.5185,
+            "f1_score": 0.5833,
+            "roc_auc": 0.813,
+            "confusion_matrix": {
+                "tn": 86,
+                "fp": 14,
+                "fn": 26,
+                "tp": 28,
+                "matrix": [
+                    [
+                        86,
+                        14
+                    ],
+                    [
+                        26,
+                        28
+                    ]
+                ]
+            },
+            "overfitting_gap": 0.1148,
+            "classification_report": {
+                "Non-Diabetic (0)": {
+                    "precision": 0.7678571428571429,
+                    "recall": 0.86,
+                    "f1-score": 0.8113207547169812,
+                    "support": 100.0
+                },
+                "Diabetic (1)": {
+                    "precision": 0.6666666666666666,
+                    "recall": 0.5185185185185185,
+                    "f1-score": 0.5833333333333334,
+                    "support": 54.0
+                },
+                "accuracy": 0.7402597402597403,
+                "macro avg": {
+                    "precision": 0.7172619047619048,
+                    "recall": 0.6892592592592592,
+                    "f1-score": 0.6973270440251573,
+                    "support": 154.0
+                },
+                "weighted avg": {
+                    "precision": 0.7323747680890539,
+                    "recall": 0.7402597402597403,
+                    "f1-score": 0.7313771134525852,
+                    "support": 154.0
+                }
+            }
+        }
+    }
+}

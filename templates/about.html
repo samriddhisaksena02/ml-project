@@ -1,0 +1,248 @@
+{% extends "base.html" %}
+
+{% block title %}About & ML Concepts - Diabetes Prediction System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-10">
+
+    <!-- Header -->
+    <div class="mb-4">
+      <span class="hero-badge"><i class="bi bi-book-half me-1"></i> Academic Documentation & Concepts</span>
+      <h1 class="h2 fw-bold text-dark">Model Architecture & Theory</h1>
+      <p class="text-secondary">
+        Comprehensive explanation of the machine learning pipeline, algorithms, metrics, and preprocessing strategy.
+      </p>
+    </div>
+
+    <!-- Section 1: Overview and Problem Formulation -->
+    <div class="card p-4 mb-4">
+      <h4 class="fw-bold text-primary mb-3">1. Project Overview & Clinical Context</h4>
+      <p>
+        Diabetes mellitus is a chronic metabolic disorder characterized by sustained elevated blood glucose levels.
+        In this machine learning project, diabetes prediction is formulated as a <strong>binary classification problem</strong>:
+        predicting whether a patient belongs to <code>Class 1 (Diabetic)</code> or <code>Class 0 (Non-Diabetic)</code> based on 8 non-invasive
+        and laboratory physiological features.
+      </p>
+      <p class="mb-0">
+        The application demonstrates an end-to-end data science lifecycle: from raw dataset inspection and clinical zero-value
+        handling to leakage-free Scikit-learn Pipeline construction, hyperparameter tuning, model comparison, and web deployment.
+      </p>
+    </div>
+
+    <!-- Section 2: Machine Learning Theory -->
+    <div class="card p-4 mb-4">
+      <h4 class="fw-bold text-primary mb-3">2. Core Machine Learning Concepts</h4>
+      
+      <div class="accordion" id="accordionML">
+        <!-- Supervised Learning -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+              <strong>Supervised Learning & Binary Classification</strong>
+            </button>
+          </h2>
+          <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionML">
+            <div class="accordion-body">
+              In supervised learning, the model is trained on labeled pairs \((X, y)\), where \(X\) represents the 8 clinical input features
+              and \(y \in \{0, 1\}\) is the ground-truth outcome. Because the target is discrete, this is a classification task rather than regression.
+            </div>
+          </div>
+        </div>
+
+        <!-- Logistic Regression -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+              <strong>Why Logistic Regression is the Primary Model</strong>
+            </button>
+          </h2>
+          <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionML">
+            <div class="accordion-body">
+              <p>
+                Logistic Regression calculates a linear combination of weighted features \(z = w_0 + \sum_{i=1}^{n} w_i x_i\) and passes
+                it through the standard <strong>Sigmoid (logistic) function</strong>:
+              </p>
+              <div class="p-2 bg-light text-center rounded border mb-3 font-monospace">
+                P(y=1|X) = σ(z) = 1 / (1 + e^(-z))
+              </div>
+              <p class="mb-0">
+                <strong>Why choose it over complex black-box models?</strong>
+                In healthcare, interpretability is paramount. Logistic Regression coefficients directly reflect the log-odds impact of each
+                standardized feature. In addition, when trained with <code>class_weight='balanced'</code>, it achieves high Recall
+                without overfitting on small datasets.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preprocessing & Leakage -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+              <strong>Preprocessing Strategy & Data Leakage Prevention</strong>
+            </button>
+          </h2>
+          <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionML">
+            <div class="accordion-body">
+              <ul>
+                <li>
+                  <strong>Implausible Zero Imputation:</strong> In living humans, blood glucose, diastolic blood pressure, triceps skinfold thickness,
+                  serum insulin, and BMI cannot be zero. In the Kaggle dataset, <code>0</code> represented missing measurements.
+                  These zeros were converted to <code>NaN</code> and imputed using the median, which is robust against extreme outliers.
+                </li>
+                <li>
+                  <strong>Valid Zero Preservation:</strong> <code>Pregnancies = 0</code> and <code>Outcome = 0</code> are valid physiological values
+                  and were strictly preserved.
+                </li>
+                <li>
+                  <strong>Scikit-Learn Pipeline:</strong> Feature scaling (<code>StandardScaler</code>) and imputation (<code>SimpleImputer</code>)
+                  are fitted <em>strictly on the training split</em> inside a Pipeline. Statistics from the test set are never leaked during training.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Train Test Split -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+              <strong>Stratified Train-Test Splitting (80/20)</strong>
+            </button>
+          </h2>
+          <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#accordionML">
+            <div class="accordion-body">
+              The dataset contains 65.1% non-diabetic and 34.9% diabetic instances.
+              Using standard random splitting risks creating uneven class proportions between train and test sets.
+              <strong>Stratified sampling</strong> guarantees that both the 614 training instances and 154 testing instances
+              maintain identical 34.9% positive representation.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: Metrics Explained with Live Data -->
+    <div class="card p-4 mb-4">
+      <h4 class="fw-bold text-primary mb-3">3. Evaluation Metrics Explained</h4>
+      <p class="text-muted small">
+        These definitions explain why accuracy alone is insufficient in healthcare machine learning:
+      </p>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-6">
+          <div class="p-3 border rounded h-100 bg-white">
+            <h6 class="fw-bold text-dark"><i class="bi bi-bullseye text-primary me-1"></i> Recall (Sensitivity)</h6>
+            <p class="small text-muted mb-1"><code>TP / (TP + FN)</code></p>
+            <p class="small mb-0">
+              The proportion of actual diabetics correctly flagged. <strong>Most critical metric in healthcare</strong> because
+              minimizing False Negatives ensures sick individuals are not misdiagnosed as healthy.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="p-3 border rounded h-100 bg-white">
+            <h6 class="fw-bold text-dark"><i class="bi bi-patch-check text-success me-1"></i> Precision (PPV)</h6>
+            <p class="small text-muted mb-1"><code>TP / (TP + FP)</code></p>
+            <p class="small mb-0">
+              The proportion of positive predictions that were truly diabetic. Measures avoidance of false alarms.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="p-3 border rounded h-100 bg-white">
+            <h6 class="fw-bold text-dark"><i class="bi bi-slash-circle text-info me-1"></i> F1-Score</h6>
+            <p class="small text-muted mb-1"><code>2 &times; (Precision &times; Recall) / (Precision + Recall)</code></p>
+            <p class="small mb-0">
+              Harmonic mean of precision and recall. Balances false positives and false negatives under class imbalance.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="p-3 border rounded h-100 bg-white">
+            <h6 class="fw-bold text-dark"><i class="bi bi-graph-up text-warning me-1"></i> ROC-AUC Score</h6>
+            <p class="small text-muted mb-1">Area Under the Receiver Operating Characteristic Curve</p>
+            <p class="small mb-0">
+              Measures the model's ability to rank positive patients above negative patients across all decision thresholds.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Calculated Metrics Table -->
+      <h5 class="fw-bold text-dark border-bottom pb-2 mb-3">Live Calculated Test Metrics</h5>
+      {% if metrics %}
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Model</th>
+                <th>Test Accuracy</th>
+                <th>Train Accuracy</th>
+                <th>Overfitting Gap</th>
+                <th>Recall (Sensitivity)</th>
+                <th>Precision</th>
+                <th>F1-Score</th>
+                <th>ROC-AUC</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for name, m in metrics.all_models_metrics.items() %}
+                <tr {% if name == metrics.selected_model %}class="table-primary fw-semibold"{% endif %}>
+                  <td>
+                    {{ name }}
+                    {% if name == metrics.selected_model %}
+                      <span class="badge bg-primary ms-1">Selected Primary</span>
+                    {% endif %}
+                  </td>
+                  <td>{{ "%.1f"|format(m.test_accuracy * 100) }}%</td>
+                  <td>{{ "%.1f"|format(m.train_accuracy * 100) }}%</td>
+                  <td>{{ "%.2f"|format(m.overfitting_gap * 100) }}%</td>
+                  <td>{{ "%.1f"|format(m.recall * 100) }}%</td>
+                  <td>{{ "%.1f"|format(m.precision * 100) }}%</td>
+                  <td>{{ "%.3f"|format(m.f1_score) }}</td>
+                  <td>{{ "%.3f"|format(m.roc_auc) if m.roc_auc else "N/A" }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="alert alert-secondary text-center">
+          Model evaluation has not been run yet. Please execute <code>python -m src.train_model</code>.
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Section 4: Dataset & Limitations -->
+    <div class="card p-4 mb-4">
+      <h4 class="fw-bold text-primary mb-3">4. Dataset Origin & Model Limitations</h4>
+      <p>
+        <strong>Dataset Source:</strong> National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK),
+        commonly hosted on Kaggle as the <em>Pima Indians Diabetes Database</em>.
+      </p>
+      <h6 class="fw-bold text-dark mt-3">Known Academic & Practical Limitations:</h6>
+      <ul class="mb-0 text-secondary">
+        <li>
+          <strong>Demographic Restriction:</strong> All patients in this benchmark dataset are females of Pima Indian heritage aged 21 and above.
+          Patterns may not generalize to different ethnic backgrounds, genders, or pediatric populations.
+        </li>
+        <li>
+          <strong>Dataset Size:</strong> 768 total records is modest for modern statistical models, creating potential variance in unseen cohorts.
+        </li>
+        <li>
+          <strong>Measurement Sparsity:</strong> High proportion of missing values in serum insulin (48.7%) and skinfold thickness (29.5%) required median imputation.
+        </li>
+        <li>
+          <strong>Educational Boundary:</strong> Predictions generated by this system are statistical probabilities, not certified medical diagnostic opinions.
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
